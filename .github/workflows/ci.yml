@@ -22,6 +22,22 @@ jobs:
 
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      DATABASE_URL: postgresql://decilog:decilog@localhost:5432/decilog?schema=public
+
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: decilog
+          POSTGRES_PASSWORD: decilog
+          POSTGRES_DB: decilog
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U decilog -d decilog"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - name: Checkout repository
@@ -44,3 +60,12 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+      - name: Validate Prisma schema
+        run: npm run db:validate
+
+      - name: Apply database migrations
+        run: npm run db:deploy
+
+      - name: Check database connection and queries
+        run: npm run db:check
