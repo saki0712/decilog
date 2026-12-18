@@ -43,3 +43,11 @@ Decilog is a Next.js project initialized with TypeScript, ESLint, Prettier, and 
 `tsconfig.json` configures TypeScript compiler options and path aliases.
 
 `package.json` defines project dependencies and scripts for local development, linting, formatting, building, and starting the app.
+
+## Pre-commit Hooks
+
+This project uses Husky with `lint-staged` to run checks before each commit.
+
+- ESLint runs on staged JavaScript and TypeScript files.
+- Prettier formats staged supported files automatically.
+- The commit is blocked if linting fails.
